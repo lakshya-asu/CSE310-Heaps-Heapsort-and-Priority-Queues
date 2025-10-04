@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Heap Learning App - CSE310 Project 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with navigation -->
+        <header class="app-header">
+            <h1>CSE310 Project 2: Interactive Heap Tutorial</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <nav class="section-nav">
+                <button class="nav-btn active" data-section="project">Project 2</button>
+                <button class="nav-btn" data-section="complete-binary-tree">Complete Binary Tree</button>
+                <button class="nav-btn" data-section="heap-definition">Heap Definition</button>
+                <button class="nav-btn" data-section="heap-types">Max/Min Heaps</button>
+                <button class="nav-btn" data-section="insertion">Insertion</button>
+                <button class="nav-btn" data-section="deletion">Deletion</button>
+                <button class="nav-btn" data-section="heapsort">Heapsort</button>
+                <button class="nav-btn" data-section="complexity">Complexity Analysis</button>
+                <button class="nav-btn" data-section="priority-queue">Priority Queue</button>
+            </nav>
+        </header>
+
+        <!-- Main content area -->
+        <main class="main-content">
+            <!-- Project 2 Overview Section -->
+            <section class="content-section active" id="project">
+                <div class="section-header">
+                    <h2>CSE310 Project 2: Priority Queues</h2>
+                    <p>Build a command-driven min-heap priority queue in C++</p>
+                </div>
+                <div class="content-grid">
+                    <div class="concept-card">
+                        <h3>Project Objective</h3>
+                        <p>Build a command-driven min-heap priority queue in C++ with modular design and dynamic memory management.</p>
+                        
+                        <h4>Key Components</h4>
+                        <ul>
+                            <li><strong>Modular design:</strong> separate files for modularity</li>
+                            <li><strong>Dynamic memory management:</strong> Efficient heap operations</li>
+                            <li><strong>Min-heap implementation:</strong> Priority queue data structure</li>
+                            <li><strong>File I/O:</strong> Command processing from input files</li>
+                            <li><strong>Exact output formatting:</strong> Precise result formatting</li>
+                        </ul>
+                    </div>
+                    <div class="concept-card">
+                        <h3>Commands</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <strong>Read:</strong> Load data from file
+                            </div>
+                            <div class="command-item">
+                                <strong>BuildHeap:</strong> Create heap from array
+                            </div>
+                            <div class="command-item">
+                                <strong>Insert:</strong> Add new element with priority
+                            </div>
+                            <div class="command-item">
+                                <strong>ExtractMin:</strong> Remove minimum priority element
+                            </div>
+                            <div class="command-item">
+                                <strong>DecreaseKey:</strong> Reduce element's priority
+                            </div>
+                            <div class="command-item">
+                                <strong>PrintArray:</strong> Show all element details
+                            </div>
+                            <div class="command-item">
+                                <strong>PrintHeap:</strong> Display heap structure
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Complete Binary Tree Section -->
+            <section class="content-section" id="complete-binary-tree">
+                <div class="section-header">
+                    <h2>Complete Binary Trees</h2>
+                    <p>Foundation for efficient heap implementation</p>
+                </div>
+                <div class="content-grid">
+                    <div class="concept-card">
+                        <h3>Definition</h3>
+                        <p>A complete binary tree is a binary tree where:</p>
+                        <ul>
+                            <li>All levels are filled except possibly the last</li>
+                            <li>The last level is filled from left to right</li>
+                            <li>No "gaps" in the structure</li>
+                        </ul>
+                        
+                        <h4>Key Properties</h4>
+                        <ul>
+                            <li><strong>Height:</strong> floor(log₂(n)) where n = number of nodes</li>
+                            <li><strong>Nodes at level i:</strong> at most 2ᵢ</li>
+                            <li><strong>Total nodes:</strong> 2ʰ to 2ʰ⁺¹-1 for height h</li>
+                            <li><strong>Array storage:</strong> No wasted space needed</li>
+                        </ul>
+                    </div>
+                    <div class="visual-container">
+                        <h4>Complete Binary Tree Example</h4>
+                        <div class="heap-visual" id="completeTreeVisual">
+                            <div class="tree-view" id="completeTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <h4>Array Representation</h4>
+                            <div class="array-container" id="completeTreeArrayView"></div>
+                        </div>
+                        <div class="advantages-list">
+                            <h4>Advantages for Heaps</h4>
+                            <ul>
+                                <li>No pointers needed - use array indexing</li>
+                                <li>Cache-friendly sequential memory access</li>
+                                <li>Simple parent-child relationships via arithmetic</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Heap Definition Section -->
+            <section class="content-section" id="heap-definition">
+                <div class="section-header">
+                    <h2>What is a Heap?</h2>
+                    <p>A complete binary tree with the heap property</p>
+                </div>
+                <div class="content-grid">
+                    <div class="concept-card">
+                        <h3>Heap Definition</h3>
+                        <p>A heap is a <strong>complete binary tree</strong> that satisfies the <strong>heap property</strong>.</p>
+                        
+                        <h4>Heap Property</h4>
+                        <p>A relationship between parent and child nodes that creates a consistent ordering throughout the tree.</p>
+                        
+                        <h4>Why Complete Binary Trees?</h4>
+                        <ul>
+                            <li>Ensures efficient array storage</li>
+                            <li>Predictable structure for algorithms</li>
+                            <li>Optimal height characteristics</li>
+                        </ul>
+                    </div>
+                    <div class="visual-container">
+                        <h4>Heap Structure</h4>
+                        <div class="heap-visual" id="heapDefVisual">
+                            <div class="tree-view" id="heapDefTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <h4>Array Representation</h4>
+                            <div class="array-container" id="heapDefArrayView"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="formulas-card">
+                    <h3>Array Index Formulas (1-based indexing)</h3>
+                    <div class="formula-grid">
+                        <div class="formula">Parent: <code>floor(i/2)</code></div>
+                        <div class="formula">Left Child: <code>2*i</code></div>
+                        <div class="formula">Right Child: <code>2*i + 1</code></div>
+                    </div>
+                    <p style="margin-top: var(--space-12); text-align: center; color: var(--color-text-secondary);">
+                        <small>Note: For 0-based indexing, use parent = floor((i-1)/2), left = 2*i+1, right = 2*i+2</small>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Heap Types Section -->
+            <section class="content-section" id="heap-types">
+                <div class="section-header">
+                    <h2>Max-Heap vs Min-Heap</h2>
+                    <p>Two types of heaps with different ordering properties</p>
+                </div>
+                <div class="content-grid">
+                    <div class="concept-card">
+                        <h3>Max-Heap</h3>
+                        <p><strong>Property:</strong> Parent ≥ All Children</p>
+                        <p><strong>Use Case:</strong> When you need the maximum element quickly</p>
+                        <p><strong>Root:</strong> Contains the largest element</p>
+                        
+                        <div class="heap-visual" id="maxHeapVisual">
+                            <div class="tree-view" id="maxHeapTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <div class="array-container" id="maxHeapArrayView"></div>
+                        </div>
+                    </div>
+                    <div class="concept-card">
+                        <h3>Min-Heap</h3>
+                        <p><strong>Property:</strong> Parent ≤ All Children</p>
+                        <p><strong>Use Case:</strong> When you need the minimum element quickly (Project 2)</p>
+                        <p><strong>Root:</strong> Contains the smallest element</p>
+                        
+                        <div class="heap-visual" id="minHeapVisual">
+                            <div class="tree-view" id="minHeapTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <div class="array-container" id="minHeapArrayView"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comparison-card">
+                    <h3>Key Differences</h3>
+                    <div class="comparison-table">
+                        <div class="comparison-row">
+                            <div class="aspect"><strong>Aspect</strong></div>
+                            <div class="max-heap"><strong>Max-Heap</strong></div>
+                            <div class="min-heap"><strong>Min-Heap</strong></div>
+                        </div>
+                        <div class="comparison-row">
+                            <div class="aspect">Root Element</div>
+                            <div class="max-heap">Maximum</div>
+                            <div class="min-heap">Minimum</div>
+                        </div>
+                        <div class="comparison-row">
+                            <div class="aspect">Parent vs Children</div>
+                            <div class="max-heap">Parent ≥ Children</div>
+                            <div class="min-heap">Parent ≤ Children</div>
+                        </div>
+                        <div class="comparison-row">
+                            <div class="aspect">Common Use</div>
+                            <div class="max-heap">Priority scheduling</div>
+                            <div class="min-heap">Shortest path algorithms</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insertion Section -->
+            <section class="content-section" id="insertion">
+                <div class="section-header">
+                    <h2>Heap Insertion Operation</h2>
+                    <p>Step-by-step bubble-up process</p>
+                </div>
+                <div class="demo-controls">
+                    <button class="btn btn--primary" id="insertionPrev">Previous Step</button>
+                    <button class="btn btn--primary" id="insertionNext">Next Step</button>
+                    <button class="btn btn--secondary" id="insertionReset">Reset</button>
+                    <div class="step-indicator">
+                        <span>Step: <span id="insertionStepNum">0</span> / 5</span>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="visual-container">
+                        <div class="heap-visual" id="insertionHeapVisual">
+                            <div class="tree-view" id="insertionTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <div class="array-container" id="insertionArrayView"></div>
+                        </div>
+                    </div>
+                    <div class="explanation-panel">
+                        <h3>Algorithm Steps</h3>
+                        <div class="algorithm-steps">
+                            <div class="algorithm-step">
+                                <strong>1.</strong> Add element at next available position (end of array)
+                            </div>
+                            <div class="algorithm-step">
+                                <strong>2.</strong> Compare with parent node
+                            </div>
+                            <div class="algorithm-step">
+                                <strong>3.</strong> If violates heap property, swap with parent
+                            </div>
+                            <div class="algorithm-step">
+                                <strong>4.</strong> Repeat until heap property satisfied or reach root
+                            </div>
+                        </div>
+                        <div class="step-explanation" id="insertionExplanation">
+                            Click "Next Step" to begin inserting elements: 10, 20, 15, 30, 40
+                        </div>
+                        <div class="complexity-info">
+                            <strong>Time Complexity:</strong> O(log n) - at most height of tree<br>
+                            <strong>Total for n insertions:</strong> O(n log n)
+                        </div>
+                    </div>
+                </div>
+                <div class="custom-input">
+                    <h4>Try Your Own Values</h4>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="customInsertionInput" placeholder="Enter numbers separated by commas (e.g., 5,15,25,35)">
+                        <button class="btn btn--primary" id="customInsertionStart">Start Custom Demo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deletion Section -->
+            <section class="content-section" id="deletion">
+                <div class="section-header">
+                    <h2>Heap Deletion Operation</h2>
+                    <p>Remove the root element and maintain heap property</p>
+                </div>
+                <div class="demo-controls">
+                    <button class="btn btn--primary" id="deletionPrev">Previous Step</button>
+                    <button class="btn btn--primary" id="deletionNext">Next Step</button>
+                    <button class="btn btn--secondary" id="deletionReset">Reset</button>
+                    <div class="step-indicator">
+                        <span>Step: <span id="deletionStepNum">0</span> / 5</span>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="visual-container">
+                        <div class="heap-visual" id="deletionHeapVisual">
+                            <div class="tree-view" id="deletionTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <h4>Heap Array</h4>
+                            <div class="array-container" id="deletionArrayView"></div>
+                        </div>
+                        <div class="sorted-view">
+                            <h4>Extracted Elements</h4>
+                            <div class="array-container" id="deletionSortedView"></div>
+                        </div>
+                    </div>
+                    <div class="explanation-panel">
+                        <h3>Algorithm Steps</h3>
+                        <div class="algorithm-steps">
+                            <div class="algorithm-step">
+                                <strong>1.</strong> Save root element (min/max)
+                            </div>
+                            <div class="algorithm-step">
+                                <strong>2.</strong> Replace root with last element
+                            </div>
+                            <div class="algorithm-step">
+                                <strong>3.</strong> Remove last element (decrease size)
+                            </div>
+                            <div class="algorithm-step">
+                                <strong>4.</strong> Restore heap property by bubbling down
+                            </div>
+                        </div>
+                        <div class="step-explanation" id="deletionExplanation">
+                            Click "Next Step" to begin deletion process
+                        </div>
+                        <div class="complexity-info">
+                            <strong>Time Complexity:</strong> O(log n) - at most height of tree
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Heapsort Section -->
+            <section class="content-section" id="heapsort">
+                <div class="section-header">
+                    <h2>Heapsort Algorithm</h2>
+                    <p>In-place sorting using heap operations</p>
+                </div>
+                <div class="demo-controls">
+                    <button class="btn btn--primary" id="heapsortPrev">Previous Step</button>
+                    <button class="btn btn--primary" id="heapsortNext">Next Step</button>
+                    <button class="btn btn--secondary" id="heapsortReset">Reset</button>
+                    <div class="step-indicator">
+                        <span>Phase: <span id="heapsortPhase">Build Heap</span></span>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="visual-container">
+                        <div class="heap-visual" id="heapsortHeapVisual">
+                            <div class="tree-view" id="heapsortTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <div class="array-container" id="heapsortArrayView"></div>
+                        </div>
+                    </div>
+                    <div class="explanation-panel">
+                        <h3>Two-Phase Algorithm</h3>
+                        <div class="phase-list">
+                            <div class="phase-item phase-1">
+                                <strong>Phase 1: Build Max-Heap</strong><br>
+                                Convert unsorted array into max-heap structure<br>
+                                <em>Complexity: O(n) using bottom-up heapify</em>
+                            </div>
+                            <div class="phase-item phase-2">
+                                <strong>Phase 2: Extract Maximum Repeatedly</strong><br>
+                                Swap root with last element, reduce heap size, heapify<br>
+                                <em>Complexity: O(n log n)</em>
+                            </div>
+                        </div>
+                        <div class="step-explanation" id="heapsortExplanation">
+                            Click "Next Step" to begin heapsort process
+                        </div>
+                        <div class="complexity-info">
+                            <strong>Total Complexity:</strong> O(n log n)<br>
+                            <strong>Space Complexity:</strong> O(1) - in-place sorting<br>
+                            <strong>Advantages:</strong> Guaranteed performance, no recursion stack
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Complexity Analysis Section -->
+            <section class="content-section" id="complexity">
+                <div class="section-header">
+                    <h2>Heapify vs Insertion - Complexity Analysis</h2>
+                    <p>Mathematical proof of why build-heap is O(n)</p>
+                </div>
+                <div class="demo-controls">
+                    <button class="btn btn--primary" id="complexityPrev">Previous Step</button>
+                    <button class="btn btn--primary" id="complexityNext">Next Step</button>
+                    <button class="btn btn--secondary" id="complexityReset">Reset</button>
+                    <div class="step-indicator">
+                        <span>Method: <span id="complexityMethod">Build-Heap (Bottom-up)</span></span>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="visual-container">
+                        <div class="heap-visual" id="complexityHeapVisual">
+                            <div class="tree-view" id="complexityTreeView"></div>
+                        </div>
+                        <div class="array-view">
+                            <div class="array-container" id="complexityArrayView"></div>
+                        </div>
+                    </div>
+                    <div class="explanation-panel">
+                        <h3>Mathematical Analysis</h3>
+                        <div class="complexity-proof">
+                            <h4>Build-Heap Complexity Proof</h4>
+                            <div class="proof-step">
+                                <strong>Intuition:</strong> Most nodes are near leaves and require little work
+                            </div>
+                            <div class="proof-step">
+                                <strong>Key insight:</strong> Nodes at height h: ≤ ⌈n/2^(h+1)⌉
+                            </div>
+                            <div class="proof-step">
+                                <strong>Work at height h:</strong> O(h)
+                            </div>
+                            <div class="proof-step">
+                                <strong>Total work:</strong> Σ(h=0 to log n) of (n/2^(h+1)) × h
+                            </div>
+                            <div class="proof-step">
+                                <strong>Simplifies to:</strong> O(n × Σ(h/2^h))
+                            </div>
+                            <div class="proof-step">
+                                <strong>Since Σ(h/2^h) = 2:</strong> Total = O(n)
+                            </div>
+                        </div>
+                        <div class="step-explanation" id="complexityExplanation">
+                            Click "Next Step" to see complexity comparison
+                        </div>
+                    </div>
+                </div>
+                <div class="comparison-card">
+                    <h3>Method Comparison</h3>
+                    <div class="complexity-comparison">
+                        <div class="comparison-method">
+                            <h4>Repeated Insertion Method</h4>
+                            <p><strong>Complexity:</strong> O(n log n)</p>
+                            <p>Insert n elements, each taking O(log n) time</p>
+                            <div class="complexity-formula">n × O(log n) = O(n log n)</div>
+                        </div>
+                        <div class="comparison-method">
+                            <h4>Bottom-up Heapify Method</h4>
+                            <p><strong>Complexity:</strong> O(n)</p>
+                            <p>Work decreases exponentially with height</p>
+                            <div class="complexity-formula">Σ(n/2^h × h) = O(n)</div>
+                        </div>
+                    </div>
+                    <div class="advantage-note">
+                        <strong>Advantage:</strong> Bottom-up heapify is asymptotically faster for building heaps!
+                    </div>
+                </div>
+            </section>
+
+            <!-- Priority Queue Section -->
+            <section class="content-section" id="priority-queue">
+                <div class="section-header">
+                    <h2>Concept Recap: Why a Heap = a Priority Queue</h2>
+                    <p>Min-heap priority queue with task scheduling example</p>
+                </div>
+                <div class="content-grid">
+                    <div class="concept-card">
+                        <h3>Priority Queue Definition</h3>
+                        <p>A priority queue is an <strong>abstract data type</strong> that stores elements with priorities (numeric keys).</p>
+                        
+                        <h4>Core Operations</h4>
+                        <ul>
+                            <li>You can <strong>insert</strong> new elements with a given priority</li>
+                            <li>You can <strong>extract</strong> the element with the highest or lowest priority efficiently</li>
+                        </ul>
+                        
+                        <h4>Project Context</h4>
+                        <p>You're building a <strong>min-heap priority queue</strong> → smallest key = highest priority.</p>
+                        <p>Each heap node contains: <code>ELEMENT { index, key, pos }</code> where <strong>key</strong> represents the priority.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3>Heap Operations Efficiency</h3>
+                        <p>Heaps make priority queues efficient:</p>
+                        <div class="operations-table">
+                            <div class="operation-row header">
+                                <div class="operation-name"><strong>Operation</strong></div>
+                                <div class="operation-desc"><strong>What it does</strong></div>
+                                <div class="operation-time"><strong>Time</strong></div>
+                            </div>
+                            <div class="operation-row">
+                                <div class="operation-name">BuildHeap()</div>
+                                <div class="operation-desc">Turn unordered array into heap</div>
+                                <div class="operation-time">O(n)</div>
+                            </div>
+                            <div class="operation-row">
+                                <div class="operation-name">ExtractMin()</div>
+                                <div class="operation-desc">Remove element with smallest key</div>
+                                <div class="operation-time">O(log n)</div>
+                            </div>
+                            <div class="operation-row">
+                                <div class="operation-name">Insert()</div>
+                                <div class="operation-desc">Add new element</div>
+                                <div class="operation-time">O(log n)</div>
+                            </div>
+                            <div class="operation-row">
+                                <div class="operation-name">DecreaseKey()</div>
+                                <div class="operation-desc">Update node's key, fixing heap order</div>
+                                <div class="operation-time">O(log n)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-scheduling-demo">
+                    <h3>Visual Example: A Min-Heap Priority Queue</h3>
+                    <p><strong>Scenario:</strong> Scheduling tasks with different urgency levels (smaller number = higher priority)</p>
+                    
+                    <div class="tasks-info">
+                        <div class="task-item">Task A: Priority 5</div>
+                        <div class="task-item">Task B: Priority 2</div>
+                        <div class="task-item">Task C: Priority 8</div>
+                        <div class="task-item">Task D: Priority 1</div>
+                        <div class="task-item">Task E: Priority 4</div>
+                    </div>
+                    
+                    <div class="demo-controls">
+                        <button class="btn btn--primary" id="taskPrev">Previous Step</button>
+                        <button class="btn btn--primary" id="taskNext">Next Step</button>
+                        <button class="btn btn--secondary" id="taskReset">Reset</button>
+                        <div class="step-indicator">
+                            <span>Step: <span id="taskStepNum">0</span> / 7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-visual-container">
+                        <div class="visual-container">
+                            <h4>Tree Structure</h4>
+                            <div class="heap-visual" id="taskHeapVisual">
+                                <div class="tree-view" id="taskTreeView"></div>
+                            </div>
+                        </div>
+                        <div class="visual-container">
+                            <h4>Array Representation (1-based indexing)</h4>
+                            <div class="array-display" id="taskArrayDisplay">H = []</div>
+                            <div class="array-container" id="taskArrayView"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-explanation-container">
+                        <div class="step-explanation" id="taskStepExplanation">
+                            Click "Next Step" to begin the task scheduling example with step-by-step insertions
+                        </div>
+                        
+                        <div class="bubble-steps" id="taskBubbleSteps" style="display: none;">
+                            <h4>Detailed Steps:</h4>
+                            <div id="taskBubbleList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
